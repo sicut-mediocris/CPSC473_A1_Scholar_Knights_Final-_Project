@@ -10,10 +10,10 @@ import seaborn as sns
 
 # Loading dataset
 
-dataset = pd.read_csv('Algerian_forest_fires_dataset.csv',header=0)
+dataset = pd.read_csv('dataset.csv',header=0)
 
 
-# CLeaning the dataset
+# Cleaning the dataset
 
 dataset.columns = dataset.columns.str.strip()
 
@@ -114,6 +114,8 @@ sns.barplot(x=feature_names, y=importances)
 plt.title('Which Weather Factors Matter Most?')
 plt.xlabel('Weather Factors')
 plt.ylabel('Importance Score')
+report = classification_report(target_test, my_predictions, target_names=['No Fire', 'Fire'])
+print(report)
 plt.show()
 
 
